@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SpaghettiKart"
+rootProject.name = "MarioKart64PortOnline"
 include(":app")

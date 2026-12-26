@@ -164,6 +164,9 @@ class MainActivity : SDLActivity() {
         setupMenuButton(overlay.findViewById(R.id.buttonMenu))
         setupJoystick(overlay.findViewById(R.id.left_joystick), overlay.findViewById(R.id.left_joystick_knob))
         setupToggleButton(overlay.findViewById(R.id.buttonToggle), buttonGroup)
+        ControlsEditor.install(this, overlay)
+        OnlineLobby.install(this, overlay)
+        Performance.install(this, overlay)
     }
 
     @SuppressLint("ClickableViewAccessibility")
