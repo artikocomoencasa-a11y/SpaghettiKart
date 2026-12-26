@@ -1,48 +1,19 @@
-name: Android Build
+name: Android Compile
 
 on:
   workflow_dispatch:
     inputs:
       build_type:
-        description: 'Build type'
+        description: "Build type"
         required: true
-        default: 'debug'
+        default: "debug"
         type: choice
         options:
-        - debug
-        - release
+          - debug
+          - release
   push:
-    branches: [ main ]
-    paths:
-      - 'android/**'
-      - 'src/**'
-      - 'include/**'
-      - 'courses/**'
-      - 'assets/**'
-      - 'yamls/**'
-      - 'meta/**'
-      - 'cmake/**'
-      - 'config.yml'
-      - 'CMakeLists.txt'
-      - '.github/workflows/android-compile.yml'
+    branches: [main]
   pull_request:
-    branches: [ main ]
-    paths:
-      - 'android/**'
-      - 'src/**'
-      - 'include/**'
-      - 'courses/**'
-      - 'assets/**'
-      - 'yamls/**'
-      - 'meta/**'
-      - 'cmake/**'
-      - 'config.yml'
-      - 'CMakeLists.txt'
-      - '.github/workflows/android-compile.yml'
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
 
 jobs:
   # The engine assets (fonts, shaders, custom tracks) are the one thing the app
