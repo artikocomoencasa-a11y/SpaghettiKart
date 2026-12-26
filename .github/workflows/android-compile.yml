@@ -99,7 +99,7 @@ jobs:
 
     # Set up signing for release builds
     - name: Setup signing keystore (Release only)
-      if: github.event.inputs.build_type == 'release' || github.ref == 'refs/heads/main'
+      if: github.event.inputs.build_type == 'release'
       run: |
         echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
         test -s android/app/release.keystore || (echo "Failed to create keystore file" && exit 1)
@@ -114,7 +114,7 @@ jobs:
         mv app/build/outputs/apk/debug/app-debug.apk ../spaghettikart-debug.apk
 
     - name: Build Release APK
-      if: github.event.inputs.build_type == 'release' || github.ref == 'refs/heads/main'
+      if: github.event.inputs.build_type == 'release'
       run: |
         cd android/
         ./gradlew assembleRelease
@@ -133,7 +133,7 @@ jobs:
         path: spaghettikart-debug.apk
 
     - name: Upload Release APK
-      if: github.event.inputs.build_type == 'release' || github.ref == 'refs/heads/main'
+      if: github.event.inputs.build_type == 'release'
       uses: actions/upload-artifact@v4
       with:
         name: spaghetti-kart-release-apk
